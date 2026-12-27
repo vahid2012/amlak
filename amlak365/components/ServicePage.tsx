@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, ArrowLeft } from 'lucide-react';
 import type { ServiceMeta } from '@/lib/services';
-import { services, getService } from '@/lib/services';
+import { getService } from '@/lib/services';
 import { site } from '@/lib/site';
 import { images } from '@/lib/images';
 import { getBlogPost } from '@/lib/blog-posts';
@@ -12,8 +12,16 @@ import { ServiceCard } from '@/components/ServiceCard';
 const ymylDisclaimerText =
   '«اطلاعات این صفحه جنبه راهنما دارد و جایگزین مشاوره حقوقی تخصصی نیست. برای معاملات تخصصی، حتماً با وکیل دادگستری و مشاور مالیاتی مشورت کنید.»';
 
+export function servicePath(slug: string) {
+  return slug === 'buy-hotel'
+    ? '/urmia-realestate/buy-hotel/'
+    : `/${slug}/`;
+}
+
 export function ServicePage({ service }: { service: ServiceMeta }) {
   const img = (images.services as Record<string, string>)[service.slug] || images.districtDefault;
+  const canonicalPath = servicePath(service.slug);
+  const canonicalUrl = `${site.domain}${canonicalPath}`;
 
   const serviceJsonLd = {
     '@context': 'https://schema.org',
@@ -26,7 +34,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
       url: site.domain,
     },
     areaServed: { '@type': 'City', name: 'ارومیه' },
-    url: `${site.domain}/${service.slug}/`,
+    url: canonicalUrl,
   };
 
   const breadcrumbJsonLd = {
@@ -34,7 +42,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'خانه', item: site.domain },
-      { '@type': 'ListItem', position: 2, name: service.title, item: `${site.domain}/${service.slug}/` },
+      { '@type': 'ListItem', position: 2, name: service.title, item: canonicalUrl },
     ],
   };
 
@@ -73,7 +81,6 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           </div>
         )}
 
-        {/* Related services */}
         {related.length > 0 && (
           <div className="mt-10">
             <h2 className="text-xl font-bold text-primary mb-6">خدمات مرتبط</h2>
@@ -85,7 +92,6 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           </div>
         )}
 
-        {/* Related blog */}
         {blogPost && (
           <div className="mt-8 rounded-lg border border-border bg-card p-6">
             <h2 className="text-lg font-bold text-primary mb-2">مقاله مرتبط</h2>
@@ -99,7 +105,6 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           </div>
         )}
 
-        {/* CTA */}
         <div className="mt-10 rounded-lg bg-primary text-primary-foreground p-8 text-center">
           <p className="mb-4 text-lg">برای مشاوره {service.title} تماس بگیرید</p>
           <a
@@ -128,7 +133,7 @@ export function generateServiceMetadata(slug: string) {
 }
 
 function buildMetadataForService(service: ServiceMeta) {
-  const url = `${site.domain}/${service.slug}/`;
+  const url = `${site.domain}${servicePath(service.slug)}`;
   const ogImage = (images.services as Record<string, string>)[service.slug] || `${site.domain}/images/og-default.jpg`;
   return {
     title: service.metaTitle,

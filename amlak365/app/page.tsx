@@ -1,4 +1,3 @@
-```tsx
 
 import Link from 'next/link';
 import Image from 'next/image';
@@ -13,7 +12,7 @@ import {
   MessageCircle,
   ShieldCheck,
   ClipboardCheck,
-  Home,
+  Home as HomeIcon,
 } from 'lucide-react';
 
 import { site } from '@/lib/site';
@@ -215,7 +214,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="rounded-xl border bg-card p-6">
-              <Home className="mb-4 h-8 w-8 text-accent" />
+              <HomeIcon className="mb-4 h-8 w-8 text-accent" />
               <h3 className="mb-3 text-lg font-bold">
                 تعیین هدف و بودجه
               </h3>
@@ -499,4 +498,3 @@ export default function Home() {
     </>
   );
 }
-```

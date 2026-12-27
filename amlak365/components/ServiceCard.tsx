@@ -7,7 +7,7 @@ export function ServiceCard({ service }: { service: ServiceMeta }) {
   const img = (images.services as Record<string, string>)[service.slug] || images.districtDefault;
   return (
     <Link
-      href={`/${service.slug}/`}
+      href={service.slug === 'buy-hotel' ? '/urmia-realestate/buy-hotel/' : `/${service.slug}/`}
       className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:shadow-md hover:border-accent"
     >
       <div className="relative aspect-video overflow-hidden">

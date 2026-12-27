@@ -18,7 +18,7 @@ export const navGroups = [
     links: [
       { href: '/buy/', label: 'خرید آپارتمان و خانه' },
       { href: '/villa-garden/', label: 'ویلا و باغ' },
-      { href: '/buy-hotel/', label: 'خرید هتل و اقامتگاه' },
+      { href: '/urmia-realestate/buy-hotel/', label: 'خرید هتل و اقامتگاه' },
       { href: '/buy-factory/', label: 'خرید کارخانه و صنعتی' },
     ],
   },
