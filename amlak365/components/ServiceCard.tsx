@@ -2,12 +2,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { ServiceMeta } from '@/lib/services';
 import { images } from '@/lib/images';
+import { servicePath } from '@/components/ServicePage';
 
 export function ServiceCard({ service }: { service: ServiceMeta }) {
   const img = (images.services as Record<string, string>)[service.slug] || images.districtDefault;
   return (
     <Link
-      href={`/${service.slug}/`}
+      href={servicePath(service.slug)}
       className="group flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-sm transition-all hover:shadow-md hover:border-accent"
     >
       <div className="relative aspect-video overflow-hidden">
