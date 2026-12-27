@@ -1,25 +1,15 @@
 export async function onRequest(context) {
   const request = context.request;
-  const url = new URL(request.url);
-  const pathname = url.pathname;
+  const pathname = new URL(request.url).pathname;
 
-  // Preserve Vercel's public-path redirect while keeping framework and file routes untouched.
-  const isExcluded =
-    /^\/(?:urmia-realestate(?:\/|$)|_next(?:\/|$)|api(?:\/|$)|favicon\.ico$)/.test(pathname) ||
-    pathname.includes(".");
-
-  if (!isExcluded && !pathname.startsWith("/urmia-realestate/")) {
-    const destination = new URL(request.url);
-    destination.pathname = `/urmia-realestate${pathname.endsWith("/") ? pathname : pathname}`;
-    return Response.redirect(destination.toString(), 301);
+  // Next.js static export emits these pages under /urmia-realestate/*.
+  // Keep the public path unchanged so ASSETS can resolve the generated file.
+  if (pathname === "/urmia-realestate" || pathname.startsWith("/urmia-realestate/")) {
+    return context.env.ASSETS.fetch(request);
   }
 
-  // The old Vercel rewrite served /urmia-realestate/* from the matching root export.
-  if (pathname.startsWith("/urmia-realestate/")) {
-    const assetUrl = new URL(request.url);
-    assetUrl.pathname = pathname.replace(/^\/urmia-realestate(?=\/)/, "") || "/";
-    return context.env.ASSETS.fetch(new Request(assetUrl, request));
-  }
-
+  // All other exported Next.js routes live at the site root
+  // (for example /districts/*, /buy/*, /blog/* and /).
+  // Do not redirect them into a path that does not exist in the export.
   return context.next();
 }
