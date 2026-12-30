@@ -28,30 +28,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/urmia-realestate/buy-hotel/',
   ];
 
-  const now = new Date();
-
   return [
     ...staticRoutes.map((route) => ({
       url: `${baseUrl}${route}`,
-      lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: route === '/' ? 1 : 0.7,
     })),
     ...districts.map((district) => ({
       url: `${baseUrl}/districts/${district.slug}/`,
-      lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 0.75,
     })),
     ...blogPosts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}/`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     })),
     ...hotels.map((hotel) => ({
       url: `${baseUrl}/hotel-booking/${hotel.slug}/`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.65,
     })),

@@ -297,7 +297,7 @@ export default function Home() {
               </p>
 
               <Link
-                href="/buy-hotel/"
+                href="/urmia-realestate/buy-hotel/"
                 className="inline-flex items-center gap-2 font-bold text-accent hover:underline"
               >
                 بررسی خدمات خرید هتل

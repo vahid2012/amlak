@@ -1,38 +1,30 @@
-// لیست صفحاتی که می‌خواهید از قبل ساخته شوند (برای سرعت بالا)
-const ALL_PAGES = [
-  'molavi',
-  'golshahr',
-  'bakery',
-  'shahrak-issar',
-  'amin',
-  'khayyam',
-];
+import type { Metadata } from 'next';
 
-// 🌟 این خط جادویی به Next.js می‌گوید: 
-// اگر صفحه‌ای در لیست بالا نبود، آن را 404 نکن! بلکه همان لحظه بساز.
-export const dynamicParams = true;
+const ALL_PAGES = ['molavi', 'golshahr', 'bakery', 'shahrak-issar', 'amin', 'khayyam'];
 
-// این تابع به Next.js می‌گوید این صفحات را موقع بیلد بساز
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return ALL_PAGES.map((slug) => ({
-    slug: slug,
-  }));
+  return ALL_PAGES.map((slug) => ({ slug }));
 }
 
-// تابع صفحه (سازگار با Next.js 15)
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const resolvedParams = await params;
-  const pageName = resolvedParams.slug;
+export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+  return {
+    title: `املاک ${params.slug} در ارومیه | املاک ۳۶۵`,
+    description: 'اطلاعات و خدمات مشاوره املاک در مناطق مختلف ارومیه. برای دریافت اطلاعات به‌روز درباره فایل‌های موجود با املاک ۳۶۵ تماس بگیرید.',
+    alternates: { canonical: `https://www.amlak365.ir/urmia-realestate/${params.slug}/` },
+    robots: { index: false, follow: true },
+  };
+}
 
-  // در اینجا اگر دیتابیس دارید، دیتای صفحه را بگیرید
-  // const data = await fetch(`.../${pageName}`);
-
+export default function Page({ params }: { params: { slug: string } }) {
+  const pageName = params.slug;
   return (
     <div style={{ padding: '40px', direction: 'rtl', minHeight: '80vh', color: 'black' }}>
       <h1 style={{ fontSize: '32px', fontWeight: 'bold', marginBottom: '20px' }}>
-        املاک {pageName}
+        املاک {pageName} در ارومیه
       </h1>
-      <p>لیست آگهی‌های این منطقه به زودی در این صفحه قرار می‌گیرد.</p>
+      <p>برای دریافت اطلاعات و فایل‌های موجود در این محدوده، با املاک ۳۶۵ تماس بگیرید.</p>
     </div>
   );
 }
