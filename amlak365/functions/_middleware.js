@@ -3,8 +3,10 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const pathname = url.pathname;
 
-  // Permanently redirect the accidentally duplicated hotel route to its canonical URL.
+  // Redirect legacy and malformed hotel URLs to the canonical hotel landing page.
   if (
+    pathname === "/buy-hotel" ||
+    pathname === "/buy-hotel/" ||
     pathname === "/urmia-realestate/urmia-realestate/buy-hotel" ||
     pathname === "/urmia-realestate/urmia-realestate/buy-hotel/"
   ) {
@@ -18,8 +20,6 @@ export async function onRequest(context) {
     return context.env.ASSETS.fetch(request);
   }
 
-  // All other exported Next.js routes live at the site root
-  // (for example /districts/*, /buy/*, /blog/* and /).
-  // Do not redirect them into a path that does not exist in the export.
+  // All other exported Next.js routes live at the site root.
   return context.next();
 }
