@@ -2,35 +2,32 @@ import { MetadataRoute } from 'next';
 import { districts } from '@/lib/districts';
 import { blogPosts } from '@/lib/blog-posts';
 import { hotels } from '@/lib/hotels';
+import { services } from '@/lib/services';
 import { site } from '@/lib/site';
 
 const baseUrl = site.domain;
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Only include routes that are generated and intended to be indexed.
   const staticRoutes = [
     '/',
     '/about/',
     '/blog/',
-    '/buy/',
-    '/buy-factory/',
-    '/celebration-venue/',
-    '/construction-partnership/',
     '/contact/',
     '/districts/',
-    '/exchange/',
     '/hotel-booking/',
-    '/meeting-hall/',
-    '/property-management/',
-    '/rent/',
-    '/sell/',
-    '/villa-garden/',
     '/urmia-realestate/',
-    '/urmia-realestate/buy-hotel/',
   ];
 
+  const serviceRoutes = services.map((service) =>
+    service.slug === 'buy-hotel'
+      ? '/urmia-realestate/buy-hotel/'
+      : `/${service.slug}/`
+  );
+
+  const uniqueRoutes = [...new Set([...staticRoutes, ...serviceRoutes])];
+
   return [
-    ...staticRoutes.map((route) => ({
+    ...uniqueRoutes.map((route) => ({
       url: `${baseUrl}${route}`,
       changeFrequency: 'weekly' as const,
       priority: route === '/' ? 1 : 0.7,
